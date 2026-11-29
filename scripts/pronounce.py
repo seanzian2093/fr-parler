@@ -2,11 +2,12 @@
 """Build self-contained .html pages from .md notes.
 
 Reads a Markdown notes file whose French words are wrapped in a
-``{{word, gloss}}`` marker (the gloss is optional) and emits a single,
+``{{french | gloss}}`` marker (the gloss is optional; a pipe separates the two
+so phrases may contain commas) and emits a single,
 self-contained HTML file that:
 
 * renders the Markdown "nicely" (headings, nested lists, emphasis, code),
-* turns every ``{{word, gloss}}`` into a pronounce button,
+* turns every ``{{french | gloss}}`` into a pronounce button,
 * speaks the word when clicked: via a native bridge (window.fpbridge -- the iOS
   app's AVSpeechSynthesizer) if present, else the browser's French
   text-to-speech,
@@ -111,14 +112,30 @@ JS_CLICK_HANDLER = r"""
 """
 
 # --------------------------------------------------------------------------- #
-# The marker: {{word, gloss}}  with gloss optional.
+# The marker: {{french | gloss}}  with the gloss optional.
+#
+# A pipe separates French from the English gloss, so commas are free inside
+# either phrase -- a whole question like
+# "Pardonnez-moi, madame, avez-vous de la monnaie?" reads fine on the left.
+# Legacy markers used a comma instead; split_marker prefers a pipe and falls
+# back to a comma, so the old {{word, gloss}} form still parses unchanged.
 # --------------------------------------------------------------------------- #
-MARKER_RE = re.compile(
-    r"\{\{\s*"
-    r"(?P<word>[^{}]+?)"                       # the French word/phrase
-    r"(?:\s*,\s*(?P<gloss>[^{}]+?))?"          # optional ", gloss"
-    r"\s*\}\}"
-)
+MARKER_RE = re.compile(r"\{\{\s*(?P<inner>[^{}]+?)\s*\}\}")
+
+
+def split_marker(inner):
+    """Split a marker's inner text into (french, gloss).
+
+    A pipe is the unambiguous separator, so phrases may contain commas.  When
+    there is no pipe, fall back to the first comma (the legacy form); with
+    neither, the whole thing is French and the gloss is empty.
+    """
+    inner = inner.strip()
+    if "|" in inner:
+        french, _, rest = inner.partition("|")
+        return french.strip(), rest.strip()
+    french, sep, rest = inner.partition(",")
+    return french.strip(), (rest.strip() if sep else "")
 
 # A marker may be wrapped in backticks, e.g. `{{le canard}}`.  Strip both
 # surrounding backticks so it becomes a button instead of a code span.
@@ -164,13 +181,21 @@ def render_inline(text):
 # --------------------------------------------------------------------------- #
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 LIST_ITEM_RE = re.compile(r"^(\s*)[-*]\s+(.*)$")
+TOC_RE = re.compile(r"^\s*\[\[\[TOC\]\]\]\s*$", re.IGNORECASE)  # a contents box
 INDENT_UNIT = 2  # this notes file indents nested lists by two spaces
 
 
-def render_blocks(lines):
-    """Turn Markdown block lines into HTML."""
+def render_blocks(lines, headings=None, toc_html=""):
+    """Turn Markdown block lines into HTML.
+
+    ``headings`` is the (level, text, id) list from ``collect_headings`` over the
+    same lines; headings render with that id so a table of contents can link to
+    them.  ``toc_html`` is the pre-rendered contents box, emitted where a
+    ``[[[TOC]]]`` marker sits.
+    """
     out = []
     i = 0
+    hidx = 0  # heading counter, kept in step with `headings`
     n = len(lines)
 
     while i < n:
@@ -186,13 +211,25 @@ def render_blocks(lines):
         if m:
             level = len(m.group(1))
             content = render_inline(m.group(2).strip())
-            out.append("<h%d>%s</h%d>" % (level, content, level))
+            hid = headings[hidx][2] if headings and hidx < len(headings) else ""
+            if hid:
+                out.append('<h%d id="%s">%s</h%d>' % (level, hid, content, level))
+            else:
+                out.append("<h%d>%s</h%d>" % (level, content, level))
+            hidx += 1
             i += 1
             continue
 
         # Horizontal rule.
         if re.match(r"^\s*([-*_])\1{2,}\s*$", line):
             out.append("<hr>")
+            i += 1
+            continue
+
+        # Table-of-contents marker: [[[TOC]]] expands to the contents nav.
+        if TOC_RE.match(line):
+            if toc_html:
+                out.append(toc_html)
             i += 1
             continue
 
@@ -212,6 +249,7 @@ def render_blocks(lines):
         i += 1
         while i < n and lines[i].strip() and not HEADING_RE.match(lines[i]) \
                 and not LIST_ITEM_RE.match(lines[i]) \
+                and not TOC_RE.match(lines[i]) \
                 and not re.match(r"^\s*([-*_])\1{2,}\s*$", lines[i]):
             para.append(lines[i].strip())
             i += 1
@@ -273,6 +311,77 @@ def render_list(item_lines):
 
 
 # --------------------------------------------------------------------------- #
+# Table of contents.
+#
+# A `[[[TOC]]]` marker on its own line expands to a boxed "Contents" list of
+# anchor links to the page's own headings, indented by level.  Every heading
+# gets a stable id so the links resolve; the contents box is built from the
+# headings found in the body (rendered before the body, so a marker anywhere can
+# point at them).
+# --------------------------------------------------------------------------- #
+def reduce_heading(text):
+    """Heading text for slugs and TOC labels: reduce any {{…}} marker (or its
+    extracted placeholder) to the French word, and drop emphasis/code markup.
+    Plain, unescaped text."""
+    text = re.sub(r"\x00PRON\d+\x00", " ", text)  # already-extracted markers
+    text = MARKER_RE.sub(lambda m: split_marker(m.group("inner"))[0], text)
+    return re.sub(r"[*_`]", "", text).strip()
+
+
+def heading_slug(text, used):
+    """A unique, lowercase, hyphenated id for a heading, made URL-safe and
+    de-duplicated against already-seen ids (``base``, ``base-1``, …)."""
+    base = re.sub(r"[^0-9a-z]+", "-", reduce_heading(text).lower())
+    base = re.sub(r"-{2,}", "-", base).strip("-") or "section"
+    candidate, n = base, 1
+    while candidate in used:
+        candidate = "%s-%d" % (base, n)
+        n += 1
+    used.add(candidate)
+    return candidate
+
+
+def collect_headings(lines):
+    """Every heading in document order as (level, raw_text, id), ids unique.
+
+    Runs on the same (marker-extracted) lines the body renders, so heading
+    positions line up exactly with the ids render_blocks assigns.
+    """
+    headings = []
+    used = set()
+    for line in lines:
+        m = HEADING_RE.match(line)
+        if m:
+            text = m.group(2).strip()
+            headings.append((len(m.group(1)), text, heading_slug(text, used)))
+    return headings
+
+
+def render_toc(headings):
+    """A bordered 'Contents' box linking to every heading at level >= 2,
+    indented by level (a flat DOM with inline indentation, so no close-tag
+    bookkeeping).  Empty when the page has no sub-headings."""
+    items = [(lvl, reduce_heading(txt), hid)
+             for (lvl, txt, hid) in headings if lvl >= 2]
+    if not items:
+        return ""
+    min_level = min(lvl for lvl, _, _ in items)
+    out = ['<nav class="toc" aria-label="Table of contents">',
+           '  <div class="toc-title">Contents</div>',
+           '  <ul class="toc-list">']
+    for lvl, label, hid in items:
+        depth = lvl - min_level
+        href = html.escape("#" + hid, quote=True)
+        out.append(
+            '    <li style="margin-left: %.1frem">'
+            '<a href="%s">%s</a></li>'
+            % (depth * 1.2, href, html.escape(label)))
+    out.append("  </ul>")
+    out.append("</nav>")
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------- #
 # Pronounce markers.
 # --------------------------------------------------------------------------- #
 def pronouncers(markers):
@@ -297,7 +406,7 @@ def pronouncers(markers):
 
 
 def extract_markers(text):
-    """Pull every {{word, gloss}} out of the text, leaving safe placeholders.
+    """Pull every {{french | gloss}} out of the text, leaving safe placeholders.
 
     Returns (text_with_placeholders, markers) where markers is the list of
     (word, gloss) tuples in document order; the placeholder for markers[i] is
@@ -309,8 +418,7 @@ def extract_markers(text):
     markers = []
 
     def stash(m):
-        word = m.group("word")
-        gloss = m.group("gloss")
+        word, gloss = split_marker(m.group("inner"))
         token = "\x00PRON%d\x00" % len(markers)
         markers.append((word, gloss))
         return token
@@ -423,6 +531,27 @@ code {
 }
 ul { padding-left: 1.4em; }
 li { margin: .15em 0; }
+/* A table-of-contents box: a bordered, indented list of anchor links to the
+   page's own headings, generated from a [[[TOC]]] marker. */
+.toc {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code-bg);
+  padding: .75rem 1rem;
+  margin: 1.5rem 0;
+}
+.toc-title {
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: .35rem;
+}
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: .12em 0; }
+.toc a { color: var(--accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
 button.pronounce {
   font: inherit;
   font-size: .9em;
@@ -553,7 +682,13 @@ def build_html(markdown_body, title="French notes", pages=None, current_href=Non
                pwa=True):
     text, markers = extract_markers(markdown_body)
 
-    body_html = render_blocks(text.splitlines())
+    # Build the table of contents from the body's headings before rendering, so a
+    # [[[TOC]]] marker anywhere can point at them; the TOC and the headings read
+    # the same lines, so their ids line up.
+    lines = text.splitlines()
+    headings = collect_headings(lines)
+    toc_html = render_toc(headings)
+    body_html = render_blocks(lines, headings=headings, toc_html=toc_html)
 
     # Re-insert pronouncers where the placeholders sit.
     buttons = pronouncers(markers)
@@ -922,12 +1057,14 @@ def title_from_name(path):
 
 
 def derive_title(body, fallback):
-    """<title> from the first ``# H1`` line, reducing any ``{{word, gloss}}``
-    markers to just the word; falls back to the filename when there's no H1."""
+    """<title> from the first ``# H1`` line, reducing any ``{{french | gloss}}``
+    markers to just the French word; falls back to the filename when no H1."""
     for line in body.splitlines():
         m = HEADING_RE.match(line)
         if m and len(m.group(1)) == 1:  # only top-level headings
-            title = MARKER_RE.sub(lambda mm: mm.group("word").strip(), m.group(2).strip())
+            title = MARKER_RE.sub(
+                lambda mm: split_marker(mm.group("inner"))[0],
+                m.group(2).strip())
             title = re.sub(r"[*_`]", "", title).strip()
             return title or fallback
     return fallback

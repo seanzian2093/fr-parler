@@ -1,5 +1,7 @@
 # Complete French All-in-One
 
+[[[TOC]]]
+
 ## Chapter 1 - Articles
 
 ### The definite article with nouns
@@ -20,7 +22,6 @@ English has only one definite article `the`, French uses
 - `le` and `la` are shortened to `l'` before singular noun or adjective that begins with a vowel sound or a muted **h**
   - `masculine`: {{l'océan, ocean}}, {{l'ami, friend}}
   - `fiminine`: {{l'île, island}}, {{l'autoroute, highway}}
-
 
 ### The indefinite and partitive articles with nouns
 
@@ -547,7 +548,7 @@ The following endings **tend** to be masculine
   - To make an affirmative sentence negative
     - place the word **ne**(or **n'** before a vowel sound) and
     - place the word **pas** directly after the verb
-  - e.g, {{Michelle joue au basket, Michelle plays basketball}} -> {{Michelle ne joue pas au basket}}, {{Marius habite à Marseille, Marius lives in Marseille}} -> {{Marius n'habite pas à Marseille}}
+  - e.g, {{Michelle joue au basket, Michelle plays basketball}} -> {{Michelle ne joue pas au basket | Michelle does not play basketball}}, {{Marius habite à Marseille, Marius lives in Marseille}} -> {{Marius n'habite pas à Marseille | Marius does not live in Marseille}}
   - Other negative words or phrases that are used to create negative declarative sentences
     - e.g. {{rien, nothing}}, {{plus, no longer}}, {{jamais, never}}, {{personne, nobody}}, {{ni, neihter/nor}}, {{nulle part, nowhere}}
     - they are placed after verb,just like **pas**
@@ -566,9 +567,9 @@ In French the intonation or rising pitch at the end of a sentence signals for th
 ### Affirmative Interrogative Sentence
 
 - Declarative sentence +? -> Interrogative sentence
-  - e.g., {{Le magasin est fermé, The store is closed}} -> {{Le magasin est fermé?, The store is closed?}}
+  - e.g., {{Le magasin est fermé | The store is closed}} -> {{Le magasin est fermé? | The store is closed?}}
   - to answer yes, use **oui**
-    - e.g., {{Ils vont au cours?, Do they go to class}}, {{Oui main plus tard, Yes but later}}
+    - e.g., {{Ils vont au cours? | Do they go to class}}, {{Oui main plus tard | Yes but later}}
 
 ### Negative Interrogative Sentence
 
@@ -579,9 +580,106 @@ In French the intonation or rising pitch at the end of a sentence signals for th
   - Some adverbs can be added to **pas** to build interrogative sentence
     - e.g., {{pas encore, not yet}}, {{pas toujours, not always}}, {{pas ici, not here}}, {{pas bien, not well}}
   - similarly, negative phrase can be used to build interrogative sentence
-    - e.g., {{ne plus, no longer}} -> {{Elle ne joue plus au piaona?, She does not play piano anymore?}}
+    - e.g., {{ne plus, no longer}} -> {{Elle ne joue plus au piano?, She does not play piano anymore?}}
 
 ### Interrogative Sentence with **est-ce que**
 
+Another way to create interrogative sentence is to place phrase **est-ce que** before declarative sentence
+
 - **est-ce que** + declarative sentence -> interrogative sentence
-  - e.g., 
+  - e.g., {{Est-ce que le magasin est fermé?, Is the store closed?}}
+  - **-que** becomes **-qu'** before a vowel, similar to **l'**
+    e.g., {{Est-ce qu'il ne fait pas beau?, Is the weather not nice?}}
+
+### Interrogative Sentence with Inversion
+
+Another way to create interrogative sentences is to use inversion method. This is considered to be formal but sometimes used in informal situations
+
+- Subject Pronoun + Verb(Declarative) -> Verb + Subject Pronoun(Interrogative)
+  - e.g., {{Il est fermé. It is closed}} ->{{Est-il fermé?. Is it closed?}}
+  - exceptions: subjection **je** and verb are ONLY inverted in very rare cases
+    - e.g., {{Puis-je?, May I?}} in service business
+    - or to make emphatic statement
+      - e.g., {{Ai-je autant de cheverx gris?, Do I have so much gray hair?}}, {{Vais-je y aller, Am I going to go?/Should I go?}}, {{Dois-je le faire?, Must I do it?}}, {{Saurai-je le dire, Dare I say it?}}
+
+- Subject Noun + Verb -> Subject Noun + Verb + - + Pronoun
+  - the pronoun to be added must have same gender and number as the noun it completes
+  - e.g., {{Le magasin est fermé, The store is closed}} -> {{Le magasin est-il fermé, Is the store closed?/The store is it closed?}}
+
+### Polite Phrase in Interrogative Sentences
+
+- To demonstrate courtesy in asking a question, use below phrases before the question. Also be sure to use appropriate titles
+  - polite phrases: {{Pardon, Pardon}}, {{Pardonnez-moi, Pardon me}}, {{Excusez-moi, Excuse me}}, {{Excuses-moi de vous déranger, Forgive me for interrupting}}, {{S'il vous plaît, Please}}
+  - titles: {{monsieur, sir}}, {{madame, madam}}, {{mademoiselle, miss}}
+
+- Polite Phrase + Title + Verb-Subjection Pronoun + ... ?
+  - e.g., {{Pardonnez-moi, madame, avez-vous de la monnaie? | Pardon me, madam, do you have change?}}
+
+- Declarative Sentense, + tag?
+  - formal situation: **n'est-ce pas**
+    - e.g., {{Cette écharpe est chère, n'est-ce pas? | This scarf is expensive, isn't it?}}
+  - informal situation: **non**, **pas vrail**, **tu ne crois/penses pas**
+    - e.g., {{La gérante est intelligente, non? | The manager is smart, isn't she?}}, {{Marc nage bien, tu ne penses pas? | Marc swims very well, don't you think?}}, {{Cette fille a du talent, pas vrail | This girl has talent, right?}}
+
+### Complex Questions
+
+Questions in which we expect more specific information than a simple choice answer or a straightfoward yes or no response are referred to as complex question. They start with an interrogative pronoun, adverb, or any other word or phrase.
+
+- **Qui**(who) and **Que** (whom)
+  - **Qui** + Verb
+    - e.g., {{Qui était ce monsieur? | Who was that gentleman?}}, {{Qui dit cela? | Who says that?}}, {{Qui a compris la leçon? | Who understood the lesson?}}
+
+  - **Qui est-ce qui**(qui=who) + Verb
+    - e.g., {{Qui est-ce qui dit cela? | Who says that?}}
+
+  - **Qui est-ce que** + Verb
+    - e.g., {{Qui est-ce que tu as vu? | Whom did you see?}}
+
+  - **Qui** + interrogative sentence including inverstion
+    - e.g., {{Qui Marielle a-t-elle éspousé? | Whom did Marielle marry?}}, {{Quit as-tu vu? | Whom did you see?}}
+
+- **Que**(what)
+  - **Qu'est-ce que/qu'** + subject + verb
+    - e.g., {{Qu'est-ce qu'Anne fait? | What is Anne doing?}}, {{Qu'est-ce que tu désires? | What do you want?}}
+  
+  - **Que/Qu'** + Verb + Subject
+    - e.g., {{Que fait Anne? | What is Anne doing?}}
+
+  - **Qu'est-ce qui** + Verb (+ Object)
+    - e.g., {{Qu'est-ce qui arrive? | What is happening?}}, {{Qu'est-ce qui prouve ce fait? | WHat proves this fact?}}
+
+- Interrogative Adverbs **pourquoi**(why), **comment**(how), **quand**(when), **combien de**(how many/much), **où**(where)
+
+  - Interrogative adverb + **est-ce que** + word order of simple declarative sentence
+    - e.g., {{Pourquoi est-ce que Patrick n'aime pas son travail | Why does Patrick not like his work}}, {{Comment est-ce que tu vas? | How are you?}}
+
+  - Interrogative adverb + word order of inversion method
+    - e.g., {{Pourquoi Patrick n'aime-t-il pas son travail? | Why doesn't Patrick like his work?}}, {{Comment vas-tu? | Ho are you?}}
+
+  - Interrogative adverb + word order of simple declarative sentence
+    - e.g., {{Pourquoi Patrick n'aime pas son travail? | Why does Patrick not like his work?}}
+
+- Question with Adjective **quel**(which)
+  - e.g., {{Quel train est-ce que tu prends? | Which train are you taking?}}, {{Quel train prends-tu? | Which train are you taking}}, {{Quel train tu prends? | Which train are you taking?}}
+  - **quel** changes to **quelle**(feminine), or **quels**(plural) according to the nouns in accompany
+    - e.g., {{Quelle heure il est? | What time is it?}}, {{Quels livres as-tu lus? | What books have you read?}}, {{Quelles dates tu préfères? | What dates do you prefer?}}
+
+- Question with Prepositions
+  - e.g., {{À qui? | To whom?}}
+
+- Limiting Questions
+  - **lequel**, **laquelle**, **lesquels**, **lesquelles**(which one/ones)
+  - **combien de**(how much)
+    - e.g., {{Combien d'euros as-tu? | How many euros do you have?}}, {{Lequel de ces tableaux préfères-tu? | Which one of thes paintings do you prefer?}}
+
+## Chapter 8 - Exclamations and Commands
+
+### Declarative Sentence with Intonation or Punctuation
+
+- Declarative Sentence + ! -> Exclamatory Sentence
+  - e.g., {{Ce monsieur a gagnéé la toterie! | This man won the lottery}}
+
+### Exclamatory Sentence by Exclamatory Conjunctions/Adverbs/Adjectives
+
+- **que**, **comme**(how) + declarative sentence
+  - e.g., {{Que c'est beau! | how beautiful this is!}}, {{Comme vous travailez bien! | How well you work!}}

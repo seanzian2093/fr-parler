@@ -10,20 +10,24 @@ the exact command(s) and what to check, and let the user run them locally — it
 faster and sidesteps tooling limits. Only execute a command the user explicitly
 asks you to run. Example to hand off rather than run:
 
-```
+```python
 python scripts/pronounce.py --all --main Complete-French-All-in-One
 ```
 
 ## Build & deploy
 
 - Build every `notes/*.md` → `build/*.html` plus a redirecting `index.html`:
-  ```
+
+  ```python
   python scripts/pronounce.py --all
   ```
+
 - Choose the landing page (what `index.html` redirects to) with `--main <stem>`:
-  ```
+
+  ```python
   python scripts/pronounce.py --all --main Complete-French-All-in-One
   ```
+
 - Build one page explicitly: `python scripts/pronounce.py notes/Foo.md build/Foo.html`
 - **CI** (`.github/workflows/pages.yml`) runs the `--all --main Complete-French-All-in-One`
   build on every push to `main` and deploys `build/` to GitHub Pages. No third-party
@@ -80,3 +84,7 @@ Other build behavior worth knowing:
 - With 2+ pages, every page gets a left sidebar linking to the others, current one highlighted;
   a lone page renders centered without a sidebar.
 - A page's `<title>` comes from its first `# H1`, reducing any `{{word, gloss}}` to just the word.
+- A `[[[TOC]]]` on its own line expands to a **table of contents**: a boxed list of anchor
+  links to that page's own `##`/`###` headings, indented by level. Put it near the top (e.g.
+  right under the `# H1`) for a contents list at the head of the page. Each heading gets a
+  stable `id` so the links resolve; on a page with no sub-headings the marker renders nothing.

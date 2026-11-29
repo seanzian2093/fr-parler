@@ -1,5 +1,7 @@
 # Vocabulary
 
+[[[TOC]]]
+
 A starter page. Edit or replace the entries below; each French word wrapped in
 double braces becomes a pronounce button when built.
 
@@ -11,7 +13,7 @@ double braces becomes a pronounce button when built.
 ## Food and Drinks
 
 - {{le pain, bread}}
-- {{la pomme, apple}}
+- {{la pomme, apple}}, {{la pomme de terre, potato}}
 - {{le lait, milk}}
 - {{l'eau, water}}
 
@@ -64,8 +66,20 @@ double braces becomes a pronounce button when built.
 
 ## Pronouns
 
-- {{je, I}}, {{Nous, we/us}}
+- {{je, I}}, {{moi, me}},{{Nous, we/us}}
 - {{tu, you}}, {{vous, you}}
-- {{elle, she}}, {{il, he}}, {{ils, they}}
-- {{cela, this}}, {{cette, this}}
+- {{elle, she}}, {{elles, female they}} {{il, he}}, {{ils, male they}}
+- {{cela, that}}, {{cette, this}}, {{ce, male this}}
 
+## Belongings
+
+- {{son, his/her}}
+
+## to be
+
+- {{était, is}}
+- {{Vous êtes la caissière, you are a cashier}}
+
+## to Have
+
+- {{a, has}}
